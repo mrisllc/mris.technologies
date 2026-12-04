@@ -42,22 +42,27 @@ export const PWAInstallBar: React.FC<PWAInstallProps> = ({ currentLang }) => {
         aria-label={currentLang === 'en' ? 'App installation banner' : 'অ্যাপ ইনস্টল বার্তা'}
         className="bg-[#0D121C] border-b border-white/[0.08] text-slate-200"
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-10 py-1.5 flex items-center justify-between gap-2.5 sm:gap-3 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
             <Smartphone className="w-3.5 h-3.5 text-blue-400 shrink-0" aria-hidden="true" />
-            <p className="truncate text-slate-300">
-              {currentLang === 'en'
-                ? 'Install MRIS Technologies as a fast desktop or mobile app with offline access.'
-                : 'অফলাইন সুবিধাসহ দ্রুত ব্যবহারের জন্য ওয়েবসাইটটি সরাসরি অ্যাপ হিসেবে ইনস্টল করুন।'}
+            <p className="text-slate-300 leading-snug">
+              <span className="sm:hidden">
+                {currentLang === 'en' ? 'Install as an app' : 'অ্যাপ হিসেবে ইনস্টল করুন'}
+              </span>
+              <span className="hidden sm:inline">
+                {currentLang === 'en'
+                  ? 'Install MRIS Technologies as a fast desktop or mobile app with offline access.'
+                  : 'অফলাইন সুবিধাসহ দ্রুত ব্যবহারের জন্য ওয়েবসাইটটি সরাসরি অ্যাপ হিসেবে ইনস্টল করুন।'}
+              </span>
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               id="pwa-top-install-btn"
               onClick={handleInstallClick}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-md bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs whitespace-nowrap transition-colors"
             >
               <Download className="w-3 h-3" aria-hidden="true" />
               <span>{currentLang === 'en' ? 'Install App' : 'অ্যাপ ইনস্টল করুন'}</span>

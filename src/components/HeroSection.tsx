@@ -30,7 +30,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 : 'এমআরআইএস টেকনোলজিস কো লিমিটেড · আইএসও ২৭০০১ ও এসওসি২ সার্টিফাইড'}
             </p>
 
-            <h1 className="font-display text-[clamp(2.25rem,4vw,3.75rem)] font-bold tracking-tight leading-[1.08] text-white">
+            <h1
+              className={`font-display font-bold tracking-tight text-white ${
+                currentLang === 'bn'
+                  ? 'text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.28]'
+                  : 'text-[clamp(2.1rem,4vw,3.65rem)] leading-[1.12]'
+              }`}
+            >
               {t.hero.headlinePrefix}{' '}
               <span className="text-blue-400">{t.hero.headlineHighlight}</span>{' '}
               {t.hero.headlineSuffix}
@@ -41,22 +47,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </p>
 
             {/* Primary Action + Quiet Secondary Action */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 id="hero-cta-quote"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm max-w-full whitespace-normal sm:whitespace-nowrap text-center transition-colors"
               >
                 <span>{t.hero.ctaQuote}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 type="button"
                 id="hero-cta-estimator"
                 onClick={() => onNavigate('pricing')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#11151E] hover:bg-[#171C28] text-slate-200 hover:text-white font-medium text-sm border border-white/[0.08] whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#11151E] hover:bg-[#171C28] text-slate-200 hover:text-white font-medium text-sm border border-white/[0.08] max-w-full whitespace-normal sm:whitespace-nowrap text-center transition-colors"
               >
                 <span>{t.hero.ctaEstimator}</span>
               </button>

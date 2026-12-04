@@ -63,7 +63,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   </p>
 
                   <div className="mt-6 pb-6 border-b border-white/[0.08]">
-                    <div className="flex items-baseline gap-1.5">
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
                       <span className="font-mono text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
                         {price}
                       </span>

@@ -62,13 +62,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-[#090B10]/90 backdrop-blur-md border-b border-white/[0.08] text-slate-100">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 flex items-center justify-between gap-8">
+        <div className="min-h-16 py-2 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           {/* Zone 1: Single-line Wordmark */}
           <button
             type="button"
             id="brand-logo-btn"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group"
+            className="flex items-center gap-2 sm:gap-2.5 text-left min-w-0 group"
           >
             <svg
               width="28"
@@ -84,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 fill="white"
               />
             </svg>
-            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+            <span className="font-display text-sm sm:text-base lg:text-lg font-bold tracking-tight text-white truncate">
               {currentLang === 'en' ? 'MRIS Technologies' : 'এমআরআইএস টেকনোলজিস'}
             </span>
           </button>
@@ -152,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="navbar-cta-consult"
               onClick={onOpenConsultation}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
+              className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
             >
               {t.hero.ctaQuote}
             </button>

@@ -64,7 +64,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </div>
 
           {/* Interactive Segmented Filter Bar */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit max-w-full">
             {categories.map((cat) => (
               <button
                 key={cat.key}
@@ -267,11 +267,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setSelectedService(null)}
-                  className="px-4 py-2 rounded-lg bg-[#090B10] hover:bg-white/[0.06] text-slate-300 text-xs font-medium border border-white/[0.08] whitespace-nowrap shrink-0"
+                  className="px-4 py-2 rounded-lg bg-[#090B10] hover:bg-white/[0.06] text-slate-300 text-xs font-medium border border-white/[0.08] sm:whitespace-nowrap"
                 >
                   {t.services.closeModal}
                 </button>
@@ -281,7 +281,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     setSelectedService(null);
                     onOpenConsultation();
                   }}
-                  className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                  className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold sm:whitespace-nowrap transition-colors"
                 >
                   {t.services.modalConsultBtn}
                 </button>

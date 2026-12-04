@@ -3,15 +3,17 @@
 @theme {
   --font-display: "Plus Jakarta Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "JetBrains Mono", "Hind Siliguri", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     background-color: #090B10;
     color: #F1F5F9;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -20,6 +22,21 @@
 
   h1, h2 {
     text-wrap: balance;
+  }
+
+  html[lang="bn"] body {
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] .font-display {
+    line-height: 1.32;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   .tabular-nums {

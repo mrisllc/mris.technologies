@@ -138,7 +138,7 @@ export const SupportHubSection: React.FC<SupportHubSectionProps> = ({ currentLan
         </div>
 
         {/* Segmented Sub Navigation */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit mb-8">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit max-w-full mb-8">
           <button
             type="button"
             onClick={() => setActiveSubTab('faq')}

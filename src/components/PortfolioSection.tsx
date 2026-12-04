@@ -74,7 +74,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           </div>
 
           {/* Segmented Filter Controls */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#11151E] border border-white/[0.08] w-fit max-w-full">
             {filters.map((flt) => (
               <button
                 key={flt.key}
@@ -124,20 +124,20 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#11151E] via-[#11151E]/35 to-transparent" />
 
-                  <div className="absolute bottom-3 left-5 right-5 flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                    <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span className="truncate">{impact}</span>
+                  <div className="absolute bottom-3 left-5 right-5 flex items-start gap-2 text-xs font-semibold text-emerald-300">
+                    <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span className="leading-snug">{impact}</span>
                   </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between text-left space-y-4">
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-xs text-slate-400 font-mono tabular-nums">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400 font-mono tabular-nums">
                       <span className="text-blue-400">{getCategoryLabel(item.category)}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.year}</span>
                       <span aria-hidden="true">·</span>
-                      <span className="truncate font-sans">{client}</span>
+                      <span className="font-sans">{client}</span>
                     </div>
 
                     <h3 className="font-display text-xl font-bold text-white leading-snug">
@@ -256,7 +256,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4">
+            <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedCase(null)}
