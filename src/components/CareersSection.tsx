@@ -1,15 +1,5 @@
-import React, { useState } from 'react';
-import { 
-  GraduationCap, 
-  MapPin, 
-  Clock, 
-  DollarSign, 
-  ArrowRight, 
-  CheckCircle2, 
-  X, 
-  Send,
-  Briefcase
-} from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { MapPin, DollarSign, CheckCircle2, X, Send, Briefcase } from 'lucide-react';
 import { Language, JobOpening } from '../types';
 import { translations } from '../translations';
 import { jobOpeningsData } from '../data';
@@ -22,6 +12,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
   const [selectedJob, setSelectedJob] = useState<JobOpening | null>(null);
   const [applyingJob, setApplyingJob] = useState<JobOpening | null>(null);
   const [appliedSuccess, setAppliedSuccess] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const t = translations[currentLang];
 
   const [applicantName, setApplicantName] = useState('');
@@ -29,10 +20,33 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
   const [applicantUrl, setApplicantUrl] = useState('');
   const [coverNote, setCoverNote] = useState('');
 
+  useEffect(() => {
+    if (!selectedJob && !applyingJob) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (applyingJob) {
+          setApplyingJob(null);
+          setAppliedSuccess(false);
+        } else {
+          setSelectedJob(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedJob, applyingJob]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleApplySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setAppliedSuccess(true);
-    setTimeout(() => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
       setAppliedSuccess(false);
       setApplyingJob(null);
       setApplicantName('');
@@ -43,15 +57,11 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
   };
 
   return (
-    <section id="careers-section" className="py-20 bg-slate-900/60 text-white relative border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>{t.careers.badge}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-100">
+    <section id="careers-section" className="py-20 bg-[#090B10] text-slate-100 border-b border-white/[0.08]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl space-y-3 mb-12 text-left">
+          <p className="text-xs font-medium text-blue-400">{t.careers.badge}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             {t.careers.title}
           </h2>
           <p className="text-slate-400 text-base leading-relaxed">
@@ -59,8 +69,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
           </p>
         </div>
 
-        {/* Job Openings List */}
-        <div className="space-y-6 max-w-4xl mx-auto">
+        <div className="space-y-4">
           {jobOpeningsData.map((job) => {
             const title = currentLang === 'en' ? job.titleEn : job.titleBn;
             const department = currentLang === 'en' ? job.departmentEn : job.departmentBn;
@@ -71,30 +80,27 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
             const description = currentLang === 'en' ? job.descriptionEn : job.descriptionBn;
 
             return (
-              <div
+              <article
                 key={job.id}
                 id={`job-card-${job.id}`}
-                className="rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-slate-700 p-6 sm:p-8 text-left transition-all hover:shadow-xl hover:shadow-blue-950/20 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                className="rounded-xl bg-[#11151E] border border-white/[0.08] hover:border-white/[0.16] p-6 sm:p-7 text-left transition-colors flex flex-col md:flex-row md:items-center justify-between gap-6"
               >
-                <div className="space-y-3 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                      {department}
-                    </span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-                      {type}
-                    </span>
+                <div className="space-y-2.5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+                    <span className="text-blue-400">{department}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{type}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-100">
+                  <h3 className="font-display text-xl font-bold text-white">
                     {title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
                     {description}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-2">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400 pt-2">
                     <div className="flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-slate-500" />
                       <span>{location}</span>
@@ -103,67 +109,76 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                       <Briefcase className="w-3.5 h-3.5 text-slate-500" />
                       <span>{experience}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-emerald-400 font-mono font-medium">
+                    <div className="flex items-center gap-1.5 text-emerald-400 font-mono tabular-nums font-medium">
                       <DollarSign className="w-3.5 h-3.5" />
                       <span>{salary}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col gap-2.5 shrink-0">
+                <div className="flex sm:flex-row md:flex-col gap-2.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => setSelectedJob(job)}
-                    className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-800 transition-all text-center"
+                    className="px-4 py-2 rounded-lg bg-[#090B10] hover:bg-white/[0.06] text-slate-300 text-xs font-medium border border-white/[0.08] whitespace-nowrap shrink-0 transition-colors"
                   >
                     {t.careers.viewDetails}
                   </button>
                   <button
                     type="button"
                     onClick={() => setApplyingJob(job)}
-                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/30 transition-all text-center"
+                    className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
                   >
                     {t.careers.applyNow}
                   </button>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
 
-      {/* View Job Requirements Modal */}
+      {/* Job Requirements Modal */}
       {selectedJob && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900 border border-slate-750 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 text-left">
-            <div className="flex items-start justify-between">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentLang === 'en' ? selectedJob.titleEn : selectedJob.titleBn}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedJob(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090B10]/85 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#11151E] border border-white/[0.12] rounded-xl p-6 sm:p-8 space-y-6 text-left">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs text-blue-400 font-mono">
+                <p className="text-xs font-mono text-blue-400">
                   {currentLang === 'en' ? selectedJob.departmentEn : selectedJob.departmentBn}
-                </span>
-                <h3 className="text-xl font-bold text-white mt-1">
+                </p>
+                <h3 className="font-display text-xl font-bold text-white mt-1">
                   {currentLang === 'en' ? selectedJob.titleEn : selectedJob.titleBn}
                 </h3>
-                <p className="text-xs text-emerald-400 font-mono mt-0.5">
+                <p className="text-xs text-emerald-400 font-mono tabular-nums mt-0.5">
                   {currentLang === 'en' ? selectedJob.salaryEn : selectedJob.salaryBn}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedJob(null)}
-                className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/[0.06]"
+                aria-label={currentLang === 'en' ? 'Close' : 'বন্ধ করুন'}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              <h4 className="text-xs font-semibold text-slate-400 mb-3">
                 {t.careers.requirements}
               </h4>
               <div className="space-y-2">
                 {(currentLang === 'en' ? selectedJob.requirementsEn : selectedJob.requirementsBn).map((req, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 bg-slate-950/50 p-2.5 rounded-lg border border-slate-800">
+                  <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 p-3 rounded-lg bg-[#090B10] border border-white/[0.06]">
                     <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                     <span>{req}</span>
                   </div>
@@ -172,24 +187,24 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
             </div>
 
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+              <h4 className="text-xs font-semibold text-slate-400 mb-3">
                 {t.careers.benefits}
               </h4>
               <div className="space-y-2">
                 {(currentLang === 'en' ? selectedJob.benefitsEn : selectedJob.benefitsBn).map((ben, idx) => (
                   <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>{ben}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+            <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => setSelectedJob(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
+                className="px-4 py-2 rounded-lg bg-[#090B10] hover:bg-white/[0.06] text-slate-300 text-xs font-medium border border-white/[0.08]"
               >
                 {currentLang === 'en' ? 'Close' : 'বন্ধ করুন'}
               </button>
@@ -199,7 +214,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                   setApplyingJob(selectedJob);
                   setSelectedJob(null);
                 }}
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/30"
+                className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors"
               >
                 {t.careers.applyNow}
               </button>
@@ -208,30 +223,42 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
         </div>
       )}
 
-      {/* Submit Application Form Modal */}
+      {/* Application Modal */}
       {applyingJob && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg bg-slate-900 border border-slate-750 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5 text-left">
-            <div className="flex items-start justify-between">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.careers.modalApplyTitle}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setApplyingJob(null);
+              setAppliedSuccess(false);
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090B10]/85 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-lg bg-[#11151E] border border-white/[0.12] rounded-xl p-6 sm:p-8 space-y-5 text-left">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-white">
                   {t.careers.modalApplyTitle}
                 </h3>
-                <p className="text-xs text-blue-400 font-medium">
+                <p className="text-xs text-blue-400 font-medium mt-0.5">
                   {currentLang === 'en' ? applyingJob.titleEn : applyingJob.titleBn}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setApplyingJob(null)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/[0.06]"
+                aria-label={currentLang === 'en' ? 'Cancel' : 'বাতিল'}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {appliedSuccess ? (
-              <div className="p-6 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-center space-y-2">
+              <div className="p-6 rounded-lg bg-[#090B10] border border-emerald-500/40 text-center space-y-2">
                 <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
                 <p className="text-sm font-semibold text-emerald-200">
                   {t.careers.applicationSuccess}
@@ -240,7 +267,7 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
             ) : (
               <form onSubmit={handleApplySubmit} className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-300 block mb-1.5">
                     {t.careers.yourName} *
                   </label>
                   <input
@@ -248,12 +275,12 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                     required
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-white/[0.1] text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-300 block mb-1.5">
                     {t.careers.yourEmail} *
                   </label>
                   <input
@@ -261,12 +288,12 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                     required
                     value={applicantEmail}
                     onChange={(e) => setApplicantEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-white/[0.1] text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-300 block mb-1.5">
                     {t.careers.yourPortfolio} *
                   </label>
                   <input
@@ -275,19 +302,19 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                     placeholder="https://linkedin.com/in/..."
                     value={applicantUrl}
                     onChange={(e) => setApplicantUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-white/[0.1] text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-300 block mb-1.5">
                     {t.careers.coverLetter}
                   </label>
                   <textarea
                     rows={3}
                     value={coverNote}
                     onChange={(e) => setCoverNote(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#090B10] border border-white/[0.1] text-sm text-slate-100 focus:outline-none focus:border-blue-500 resize-none"
                   />
                 </div>
 
@@ -295,13 +322,13 @@ export const CareersSection: React.FC<CareersSectionProps> = ({ currentLang }) =
                   <button
                     type="button"
                     onClick={() => setApplyingJob(null)}
-                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
+                    className="px-4 py-2 rounded-lg bg-[#090B10] hover:bg-white/[0.06] text-slate-300 text-xs font-medium border border-white/[0.08]"
                   >
                     {currentLang === 'en' ? 'Cancel' : 'বাতিল'}
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-600/30 flex items-center gap-1.5"
+                    className="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{t.careers.submitApplication}</span>

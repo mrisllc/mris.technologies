@@ -99,8 +99,8 @@ export const servicesData: ServiceItem[] = [
     titleBn: 'ক্রস-প্ল্যাটফর্ম মোবাইল ইকোসিস্টেম (আইওএস ও অ্যান্ড্রয়েড)',
     shortDescEn: 'Native-feel Flutter and React Native mobile applications with offline-first synchronization and hardware acceleration.',
     shortDescBn: 'ফ্লাটার ও রিঅ্যাক্ট নেটিভ মোবাইল অ্যাপস, অফলাইন সিঙ্ক এবং হাই-পারফরম্যান্স এক্সপেরিয়েন্স।',
-    fullDescEn: 'From initial prototype to app store release and root debug package deployment, we build responsive, battery-optimized mobile applications that provide intuitive user experiences on both iOS and Android.',
-    fullDescBn: 'প্রাথমিক প্রোটোটাইপ থেকে শুরু করে অ্যাপ স্টোর রিলিজ এবং রুট ডিবাগ এপিকে তৈরি পর্যন্ত সম্পূর্ণ স্মুথ ও আধুনিক মোবাইল অ্যাপ নির্মাণ।',
+    fullDescEn: 'From initial architecture to App Store, Google Play, and Progressive Web App (PWA) release, we build responsive, battery-optimized applications that provide native-grade experiences across every device.',
+    fullDescBn: 'প্রাথমিক প্রোটোটাইপ থেকে শুরু করে অ্যাপ স্টোর, গুগল প্লে এবং প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) রিলিজ পর্যন্ত সম্পূর্ণ স্মুথ ও আধুনিক মোবাইল অ্যাপ নির্মাণ।',
     featuresEn: [
       'Unified Codebase for iOS, Android, and Web',
       'Biometric Authentication & Hardware Security Module Integration',
@@ -116,13 +116,13 @@ export const servicesData: ServiceItem[] = [
       'অ্যাপ স্টোর ও প্লে স্টোর স্বয়ংক্রিয় রিলিজ'
     ],
     deliverablesEn: [
-      'App Store & Google Play Ready Binaries',
-      'Synchronized Root Debug Package (app-debug.apk)',
+      'App Store & Google Play Ready Releases',
+      'Installable Progressive Web App (PWA) Companion',
       'Mobile SDK Architecture Documentation'
     ],
     deliverablesBn: [
-      'প্লে স্টোর ও অ্যাপ স্টোর রেডি বিল্ড ফাইল',
-      'সিঙ্ককৃত রুট প্যাকেজ (app-debug.apk)',
+      'প্লে স্টোর ও অ্যাপ স্টোর রেডি রিলিজ',
+      'ইনস্টলযোগ্য প্রগ্রেসিভ ওয়েব অ্যাপ (PWA)',
       'মোবাইল আর্কিটেকচার গাইড'
     ],
     technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase', 'Fastlane'],
@@ -280,7 +280,7 @@ export const portfolioData: PortfolioItem[] = [
       'আন্তর্জাতিক পিসিআই-ডিএসএস লেভেল ১ সিকিউরিটি স্বীকৃতি'
     ],
     tags: ['FinTech', 'Kafka', 'Go', 'Distributed Systems', 'PCI-DSS'],
-    image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&auto=format&fit=crop&q=60',
+    image: '/images/case_fintech_core_1796384629926.jpg',
     year: '2025'
   },
   {
@@ -309,7 +309,7 @@ export const portfolioData: PortfolioItem[] = [
       '১০০% এইচআইপিএএ ও এসওসি২ কমপ্লায়েন্স উত্তীর্ণ'
     ],
     tags: ['Healthcare', 'AI/LLM', 'WebRTC', 'HIPAA', 'React'],
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=60',
+    image: '/images/case_healthcare_ai_1796384631037.jpg',
     year: '2025'
   },
   {
@@ -338,7 +338,7 @@ export const portfolioData: PortfolioItem[] = [
       'মোবাইল কনভার্সন রেট ১.৮% থেকে বেড়ে ৩.৪% এ উন্নীত'
     ],
     tags: ['E-Commerce', 'Next.js', 'Elasticsearch', 'Stripe', 'Edge CDN'],
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=60',
+    image: '/images/case_commerce_edge_1796384631447.jpg',
     year: '2024'
   },
   {
@@ -367,7 +367,7 @@ export const portfolioData: PortfolioItem[] = [
       'ফরচুন ১০০ তালিকাভুক্ত ৪টি বৈশ্বিক কোম্পানি এটি ব্যবহার করছে'
     ],
     tags: ['Enterprise SaaS', 'Rust', 'Apache Spark', 'Data Security', 'AWS'],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=60',
+    image: '/images/case_saas_governance_1796384631410.jpg',
     year: '2024'
   }
 ];
@@ -383,12 +383,12 @@ export const teamData: TeamMember[] = [
     departmentBn: 'নির্বাহী পর্ষদ',
     bioEn: 'Former Principal Architect at Google Cloud with 16+ years of experience scaling distributed systems and enterprise software organizations.',
     bioBn: 'গুগল ক্লাউডের প্রাক্তন প্রিন্সিপাল আর্কিটেক্ট, এন্টারপ্রাইজ ক্লাউড ও সফটওয়্যার সংস্থায় ১৬+ বছরের সফল অভিজ্ঞতা।',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80',
+    avatar: 'AV',
     experienceEn: '16+ Years',
     experienceBn: '১৬+ বছর',
     skills: ['Enterprise Strategy', 'Distributed Systems', 'Cloud Economics', 'M&A'],
-    linkedin: 'https://linkedin.com',
-    github: 'https://github.com'
+    linkedin: 'https://www.linkedin.com/company/mris-technologies',
+    github: 'https://github.com/mris-technologies'
   },
   {
     id: 'team-2',
@@ -400,12 +400,12 @@ export const teamData: TeamMember[] = [
     departmentBn: 'ইঞ্জিনিয়ারিং',
     bioEn: 'Ph.D. in Computer Science from MIT. Pioneer in zero-trust cybersecurity, distributed consensus protocols, and resilient microservices.',
     bioBn: 'এমআইটি থেকে কম্পিউটার সায়েন্সে পিএইচডি। জিরো-ট্রাস্ট সাইবার নিরাপত্তা ও ডিস্ট্রিবিউটেড সিস্টেম বিশেষজ্ঞ।',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80',
+    avatar: 'ER',
     experienceEn: '14+ Years',
     experienceBn: '১৪+ বছর',
     skills: ['Kubernetes', 'Cybersecurity', 'Go & Rust', 'System Architecture'],
-    linkedin: 'https://linkedin.com',
-    github: 'https://github.com'
+    linkedin: 'https://www.linkedin.com/company/mris-technologies',
+    github: 'https://github.com/mris-technologies'
   },
   {
     id: 'team-3',
@@ -417,12 +417,12 @@ export const teamData: TeamMember[] = [
     departmentBn: 'এআই গবেষণা',
     bioEn: 'Ex-DeepMind research scientist specializing in retrieval-augmented generation (RAG), autonomous agents, and enterprise model safety.',
     bioBn: 'প্রাক্তন ডিপমাইন্ড গবেষক, জেনারেটিভ এআই, আরএজি এবং অটোনোমাস এজেন্ট প্রযুক্তি বিশেষজ্ঞ।',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
+    avatar: 'TA',
     experienceEn: '11+ Years',
     experienceBn: '১১+ বছর',
     skills: ['LLM Fine-Tuning', 'PyTorch', 'Vector Databases', 'AI Safety'],
-    linkedin: 'https://linkedin.com',
-    github: 'https://github.com'
+    linkedin: 'https://www.linkedin.com/company/mris-technologies',
+    github: 'https://github.com/mris-technologies'
   },
   {
     id: 'team-4',
@@ -434,12 +434,12 @@ export const teamData: TeamMember[] = [
     departmentBn: 'প্রোডাক্ট ডিজাইন',
     bioEn: 'Award-winning design lead recognized for crafting intuitive, accessible enterprise interfaces that simplify complex data operations.',
     bioBn: 'আন্তর্জাতিক ডিজাইন অ্যাওয়ার্ডপ্রাপ্ত লিড ডিজাইনার, জটিল ব্যবসায়িক সিস্টেমের জন্য সহজ ইউআই তৈরিতে পারদর্শী।',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80',
+    avatar: 'SC',
     experienceEn: '9+ Years',
     experienceBn: '৯+ বছর',
     skills: ['Design Systems', 'Figma', 'User Research', 'Accessibility (WCAG)'],
-    linkedin: 'https://linkedin.com',
-    github: 'https://github.com'
+    linkedin: 'https://www.linkedin.com/company/mris-technologies',
+    github: 'https://github.com/mris-technologies'
   }
 ];
 
@@ -484,7 +484,7 @@ export const testimonialsData: Testimonial[] = [
     roleEn: 'Chief Information Officer (CIO)',
     roleBn: 'প্রধান তথ্য কর্মকর্তা (CIO)',
     company: 'Aura Financial Group (UK)',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+    avatar: 'MS',
     rating: 5,
     projectEn: 'AuraPay Core Banking',
     projectBn: 'অরাপেমেন্ট ব্যাংকিং কোর'
@@ -498,7 +498,7 @@ export const testimonialsData: Testimonial[] = [
     roleEn: 'Chief Medical Officer',
     roleBn: 'প্রধান চিকিৎসা কর্মকর্তা',
     company: 'BioHealth Integrated Systems',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80',
+    avatar: 'RZ',
     rating: 5,
     projectEn: 'CarePulse Telehealth',
     projectBn: 'কেয়ারপালস টেলিহেলথ'
@@ -512,7 +512,7 @@ export const testimonialsData: Testimonial[] = [
     roleEn: 'VP of Digital Commerce',
     roleBn: 'ভিপি অব ডিজিটাল কমার্স',
     company: 'Nordic Retail Brands',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80',
+    avatar: 'HL',
     rating: 5,
     projectEn: 'OmniTrade Headless Store',
     projectBn: 'অমনিট্রেড হেডলেস স্টোর'

@@ -14,21 +14,86 @@ import { ContactSection } from './components/ContactSection';
 import { SupportHubSection } from './components/SupportHubSection';
 import { ConsultationModal } from './components/ConsultationModal';
 import { Footer } from './components/Footer';
+import { PWAInstallBar } from './components/PWAInstallBar';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { LegalModal } from './components/LegalModal';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { LegalDocKey } from './legalData';
 import { Language, NavTab } from './types';
 
-export default function App() {
-  const [currentLang, setCurrentLang] = useState<Language>('bn');
-  const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+const VALID_TABS: NavTab[] = [
+  'home',
+  'services',
+  'portfolio',
+  'about',
+  'team',
+  'pricing',
+  'careers',
+  'blog',
+  'contact',
+  'support'
+];
 
-  // Scroll to top whenever tab changes
+function getInitialTab(): NavTab {
+  if (typeof window === 'undefined') return 'home';
+  const hash = window.location.hash.replace('#', '') as NavTab;
+  return VALID_TABS.includes(hash) ? hash : 'home';
+}
+
+function getInitialLang(): Language {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    const stored = window.localStorage.getItem('mris_lang');
+    if (stored === 'bn' || stored === 'en') return stored;
+  } catch {
+    // Ignore storage read error
+  }
+  return 'en';
+}
+
+export default function App() {
+  const [currentLang, setCurrentLang] = useState<Language>(getInitialLang);
+  const [activeTab, setActiveTab] = useState<NavTab>(getInitialTab);
+  const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocKey | null>(null);
+
+  // Sync document language, persistence, and localized title
   useEffect(() => {
+    document.documentElement.lang = currentLang;
+    document.title =
+      currentLang === 'en'
+        ? 'MRIS Technologies Co LIMITED — Enterprise Cloud & AI'
+        : 'এমআরআইএস টেকনোলজিস কো লিমিটেড — এন্টারপ্রাইজ ক্লাউড ও এআই';
+    try {
+      window.localStorage.setItem('mris_lang', currentLang);
+    } catch {
+      // Ignore storage write error
+    }
+  }, [currentLang]);
+
+  // Sync browser URL hash and scroll on tab change
+  useEffect(() => {
+    const nextHash = activeTab === 'home' ? '' : `#${activeTab}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash || window.location.pathname);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeTab]);
 
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '') as NavTab;
+      setActiveTab(VALID_TABS.includes(hash) ? hash : 'home');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Sticky Header with Language Switcher and Direct Root APK link */}
+    <ErrorBoundary>
+      <div className="min-h-screen bg-[#090B10] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+      <PWAInstallBar currentLang={currentLang} />
       <Navbar
         currentLang={currentLang}
         onLanguageChange={setCurrentLang}
@@ -37,7 +102,6 @@ export default function App() {
         onOpenConsultation={() => setConsultationModalOpen(true)}
       />
 
-      {/* Main Content Area */}
       <main className="flex-1 w-full">
         {activeTab === 'home' && (
           <>
@@ -132,18 +196,32 @@ export default function App() {
         )}
       </main>
 
-      {/* Global Enterprise Consultation / Quote Modal */}
       <ConsultationModal
         isOpen={consultationModalOpen}
         onClose={() => setConsultationModalOpen(false)}
         currentLang={currentLang}
       />
 
-      {/* Corporate Footer */}
       <Footer
         currentLang={currentLang}
         onNavigate={setActiveTab}
+        onOpenLegal={setActiveLegalDoc}
       />
-    </div>
+
+      <LegalModal
+        activeDoc={activeLegalDoc}
+        onSelectDoc={setActiveLegalDoc}
+        onClose={() => setActiveLegalDoc(null)}
+        currentLang={currentLang}
+      />
+
+      <CookieConsentBanner
+        currentLang={currentLang}
+        onOpenPrivacy={() => setActiveLegalDoc('privacy')}
+      />
+
+      <OfflineIndicator currentLang={currentLang} />
+      </div>
+    </ErrorBoundary>
   );
 }

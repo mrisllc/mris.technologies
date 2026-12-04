@@ -115,129 +115,129 @@ export const translations = {
       closeModal: 'Close Case Study'
     },
     about: {
-      badge: 'About Nexora Enterprise',
-      title: 'Driving Innovation Through Engineering Precision',
-      subtitle: 'Founded with a mission to bridge enterprise business goals and modern technological capabilities through world-class engineering discipline.',
-      storyTitle: 'Our Journey of Technological Excellence',
-      storyP1: 'For over eight years, Nexora Enterprise has partnered with Fortune 500 corporations, government institutions, and visionary startups to architect high-availability digital products and resilient cloud ecosystems.',
-      storyP2: 'We reject cookie-cutter templates in favor of tailored, highly scalable software frameworks built on rigorous automated testing, zero-trust security principles, and clean architectural design.',
+      badge: 'About MRIS Technologies',
+      title: 'Engineering Systems Built for Global Scale',
+      subtitle: 'Founded to align institutional business requirements with disciplined cloud, software, and security engineering.',
+      storyTitle: 'Eight Years of Institutional Engineering',
+      storyP1: 'Since 2018, MRIS Technologies Co LIMITED has partnered with financial institutions, healthcare networks, and global enterprises to architect high-availability digital platforms and multi-region cloud infrastructure.',
+      storyP2: 'We replace brittle off-the-shelf templates with tailored distributed architectures backed by automated test suites, zero-trust access controls, and predictable delivery governance.',
       visionTitle: 'Our Vision',
-      visionText: 'To be the world’s most trusted engineering partner for mission-critical enterprise digital transformation.',
+      visionText: 'To serve as the primary engineering partner for organizations operating mission-critical global digital infrastructure.',
       missionTitle: 'Our Mission',
-      missionText: 'To deliver robust, scalable, and human-centric software solutions that empower organizations to lead their industries with sustainable competitive advantages.',
-      valuesTitle: 'Our Core Values',
+      missionText: 'To design and deliver resilient, auditable, and high-throughput software systems that create measurable operational durability.',
+      valuesTitle: 'Engineering Principles',
       values: [
-        { title: 'Technical Mastery', desc: 'We uphold the highest code quality standards, automated testing, and zero-compromise architectural rigor.' },
-        { title: 'Client Centricity', desc: 'We align engineering decisions directly with client revenue growth, operational efficiency, and user satisfaction.' },
-        { title: 'Radical Transparency', desc: 'Clear communication, predictable delivery sprints, and honest consultative partnership at every stage.' },
-        { title: 'Continuous Innovation', desc: 'Leveraging cutting-edge cloud architectures, AI automation, and security best practices.' }
+        { title: 'Architectural Rigor', desc: 'Strict code review standards, automated integration testing, and predictable fault tolerance.' },
+        { title: 'Measurable Outcomes', desc: 'Every technical decision is tied directly to latency reduction, uptime SLA, and unit economics.' },
+        { title: 'Operational Transparency', desc: 'Open sprint telemetry, clear milestone documentation, and direct principal engineer accountability.' },
+        { title: 'Continuous Security', desc: 'Zero-trust identity baselines, automated vulnerability scanning, and compliance-by-design.' }
       ],
-      milestonesTitle: 'Key Milestones & Growth Timeline'
+      milestonesTitle: 'Company Milestones'
     },
     team: {
-      badge: 'Executive Leadership & Engineers',
-      title: 'Meet the Minds Behind the Architecture',
-      subtitle: 'Our leadership combines decades of experience at world-class technology institutions, driving innovation and client success.',
-      experienceLabel: 'Industry Experience',
+      badge: 'Executive Leadership',
+      title: 'Principal Architects & Engineering Leads',
+      subtitle: 'Decades of combined experience designing distributed cloud, cybersecurity, and AI systems across global markets.',
+      experienceLabel: 'Experience',
       skillsLabel: 'Core Competencies',
       viewBio: 'View Full Bio',
-      allMembers: 'Executive Team'
+      allMembers: 'Executive Leadership'
     },
     testimonials: {
       badge: 'Client Endorsements',
-      title: 'What Industry Leaders Say About Nexora',
-      subtitle: 'Direct feedback from executives and technical leaders who partnered with us for enterprise transformation.'
+      title: 'Verified Outcomes from Enterprise Partners',
+      subtitle: 'Direct assessments from technology and operations executives who deployed our platforms in production.'
     },
     careers: {
-      badge: 'Join Our Global Team',
-      title: 'Shape the Future of Technology',
-      subtitle: 'We are always looking for passionate architects, engineers, and product designers to join our high-impact team.',
+      badge: 'Global Engineering Careers',
+      title: 'Build Systems That Run Global Industry',
+      subtitle: 'We recruit principal architects, distributed systems engineers, and product designers across London, New York, Singapore, and remote hubs.',
       filterAll: 'All Openings',
       applyNow: 'Apply for Role',
-      viewDetails: 'View Position Requirements',
+      viewDetails: 'View Requirements',
       location: 'Location',
       department: 'Department',
       type: 'Employment Type',
       experience: 'Experience Level',
-      salary: 'Annual Compensation Range',
-      requirements: 'Key Qualifications & Skills',
-      benefits: 'Employee Benefits & Perks',
+      salary: 'Annual Compensation',
+      requirements: 'Qualifications & Skills',
+      benefits: 'Benefits & Perks',
       modalApplyTitle: 'Submit Application for',
       yourName: 'Full Name',
       yourEmail: 'Email Address',
       yourPortfolio: 'LinkedIn or Portfolio URL',
-      coverLetter: 'Why are you a great fit for this role?',
+      coverLetter: 'Relevant engineering background',
       submitApplication: 'Send Application',
-      applicationSuccess: 'Application submitted successfully! Our recruiting team will review your profile within 48 hours.'
+      applicationSuccess: 'Application submitted. Our engineering recruiting team will review your profile within 48 hours.'
     },
     blog: {
-      badge: 'Thought Leadership & Technical Insights',
-      title: 'Latest Engineering & Industry Articles',
-      subtitle: 'Articles, architectural breakdowns, and best practices curated by our senior engineering leads.',
-      readArticle: 'Read Full Article',
+      badge: 'Engineering Research',
+      title: 'Architecture Notes & Technical Publications',
+      subtitle: 'Production postmortems, distributed systems benchmarks, and security blueprints authored by our engineering leads.',
+      readArticle: 'Read Article',
       minRead: 'min read',
-      publishedOn: 'Published on',
-      writtenBy: 'Written by',
+      publishedOn: 'Published',
+      writtenBy: 'Author',
       backToBlog: 'Back to all articles'
     },
     pricing: {
-      badge: 'Transparent Engagement Models',
-      title: 'Tailored Enterprise Pricing & Retainers',
-      subtitle: 'Flexible delivery and retainer options designed to fit seed-stage startups through to enterprise corporations.',
+      badge: 'Engagement Models',
+      title: 'Enterprise Retainers & Delivery Scopes',
+      subtitle: 'Predictable engineering capacity structured for rapid product launches through multi-year enterprise modernization.',
       monthly: 'Monthly Retainer',
       fixed: 'Fixed Project',
       selectPlan: 'Select Engagement Model',
       customQuoteTitle: 'Need a Custom Enterprise Scope?',
-      customQuoteDesc: 'Let our solution architects draft a comprehensive scope of work, technical specification, and guaranteed SLA roadmap.',
+      customQuoteDesc: 'Work directly with our principal architects to define a formal Statement of Work, SLA guarantees, and milestone schedule.',
       getCustomQuote: 'Request Custom SOW'
     },
     contact: {
-      badge: 'Get in Touch',
-      title: 'Let’s Build Something Exceptional Together',
-      subtitle: 'Schedule a free 30-minute discovery session with our solution architects to discuss your technical roadmap.',
-      formTitle: 'Send Us a Message',
+      badge: 'Direct Contact',
+      title: 'Schedule a Technical Discovery Session',
+      subtitle: 'Meet with our principal solution architects for a 30-minute review of your system requirements and migration roadmap.',
+      formTitle: 'Send Inquiry',
       fullName: 'Full Name',
-      fullNamePlaceholder: 'e.g. Johnathan Smith',
+      fullNamePlaceholder: 'e.g. Jonathan Miller',
       email: 'Corporate Email',
-      emailPlaceholder: 'e.g. j.smith@company.com',
+      emailPlaceholder: 'e.g. j.miller@enterprise.com',
       phone: 'Phone Number',
       phonePlaceholder: 'e.g. +1 (555) 019-2834',
       serviceNeeded: 'Primary Service Needed',
       budgetRange: 'Estimated Budget Range',
-      message: 'Project Details & Goals',
-      messagePlaceholder: 'Please describe your project goals, timelines, and technical requirements...',
-      submitBtn: 'Send Consultation Request',
-      sendingBtn: 'Transmitting Request...',
-      successTitle: 'Inquiry Received Successfully!',
-      successDesc: 'A senior solution architect will review your technical requirements and contact you within 24 business hours.',
-      directContactTitle: 'Global Contact Information',
+      message: 'Project Scope & Requirements',
+      messagePlaceholder: 'Describe your target architecture, timelines, and operational goals...',
+      submitBtn: 'Submit Consultation Request',
+      sendingBtn: 'Submitting...',
+      successTitle: 'Inquiry Received',
+      successDesc: 'A principal solution architect will review your requirements and respond within 24 business hours.',
+      directContactTitle: 'Global Headquarters & Direct Channels',
       hqAddress: 'Corporate Headquarters',
       hqAddressVal: 'Tower 42, Financial District, New York, NY 10005',
-      supportEmail: 'General Inquiries & Support',
+      supportEmail: 'Enterprise Inquiries',
       phoneVal: '+1 (800) 592-7489',
-      slaGuarantee: 'Guaranteed 24-Hour Business Response'
+      slaGuarantee: '24-Hour Enterprise Response SLA'
     },
     supportHub: {
-      badge: 'Customer Support & Knowledge Hub',
-      title: 'Enterprise Support & GitHub Center',
-      subtitle: 'Access FAQs, submit bug/problem tickets, view guided tutorials, and manage the root app-debug.apk binary package.'
+      badge: 'Support & Documentation',
+      title: 'Enterprise Support & Knowledge Hub',
+      subtitle: 'Browse technical documentation, submit support tickets, explore deployment tutorials, or install our web platform as a standalone app.'
     },
     footer: {
-      brandDesc: 'Nexora Enterprise is a premier global digital engineering and cloud architecture firm empowering forward-thinking companies to scale resilient technology ecosystems.',
+      brandDesc: 'MRIS Technologies Co LIMITED is an international enterprise engineering firm delivering multi-region cloud infrastructure, distributed software, and zero-trust security.',
       quickLinks: 'Navigation',
-      servicesLinks: 'Services',
-      legalLinks: 'Compliance & Legal',
+      servicesLinks: 'Capabilities',
+      legalLinks: 'Governance',
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       security: 'Security Whitepaper',
       sla: 'SLA Commitments',
-      newsletterTitle: 'Subscribe to Enterprise Insights',
-      newsletterDesc: 'Monthly architectural case studies, whitepapers, and cloud security benchmarks.',
-      newsletterPlaceholder: 'Enter corporate email address...',
+      newsletterTitle: 'Engineering Briefings',
+      newsletterDesc: 'Quarterly architectural case studies, reliability benchmarks, and security advisories.',
+      newsletterPlaceholder: 'Enter corporate email...',
       subscribeBtn: 'Subscribe',
-      subscribedMsg: 'Thank you for subscribing!',
-      copyright: '© 2026 MRIS Technologies Co LIMITED. All rights reserved. Built with precision and enterprise security standards.',
-      rootApkNotice: 'Root Android APK Package (app-debug.apk) is synchronized and ready for deployment.'
+      subscribedMsg: 'Subscribed to briefings.',
+      copyright: '© 2026 MRIS Technologies Co LIMITED. All rights reserved.',
+      rootApkNotice: 'Installable Progressive Web App (PWA) enabled.'
     }
   },
   bn: {
@@ -356,11 +356,11 @@ export const translations = {
       closeModal: 'কেস স্টাডি বন্ধ করুন'
     },
     about: {
-      badge: 'নেক্সোরা এন্টারপ্রাইজ পরিচিতি',
+      badge: 'এমআরআইএস টেকনোলজিস পরিচিতি',
       title: 'প্রযুক্তিগত দক্ষতার মাধ্যমে ব্যবসায়িক উৎকর্ষ সাধন',
       subtitle: 'বিশ্বমানের সফটওয়্যার ইঞ্জিনিয়ারিং ও ক্লাউড সলিউশনের মাধ্যমে কর্পোরেট লক্ষ্য পূরণ করার প্রত্যয় নিয়ে আমাদের যাত্রা।',
       storyTitle: 'আমাদের প্রযুক্তিগত পথচলা',
-      storyP1: 'বিগত ৮ বছর ধরে নেক্সোরা এন্টারপ্রাইজ বিশ্বসেরা কর্পোরেশন, সরকারি দপ্তর এবং উদ্ভাবনী কোম্পানিগুলোর সাথে যুক্ত হয়ে আধুনিক ডিজিটাল প্ল্যাটফর্ম ও ক্লাউড অবকাঠামো নির্মাণ করে আসছে।',
+      storyP1: 'বিগত ৮ বছর ধরে এমআরআইএস টেকনোলজিস কো লিমিটেড বিশ্বসেরা কর্পোরেশন, সরকারি দপ্তর এবং উদ্ভাবনী কোম্পানিগুলোর সাথে যুক্ত হয়ে আধুনিক ডিজিটাল প্ল্যাটফর্ম ও ক্লাউড অবকাঠামো নির্মাণ করে আসছে।',
       storyP2: 'আমরা সাধারণ কোনো টেমপ্লেটের উপর নির্ভর না করে গ্রাহকের সুনির্দিষ্ট লক্ষ্যের ওপর ভিত্তি করে মজবুত, স্কেলযোগ্য এবং জিরো-ট্রাস্ট নিরাপত্তাযুক্ত নিজস্ব আর্কিটেকচার তৈরি করি।',
       visionTitle: 'আমাদের রূপকল্প (Vision)',
       visionText: 'বিশ্বের সবচেয়ে বিশ্বস্ত ও নির্ভরযোগ্য এন্টারপ্রাইজ ডিজিটাল ইঞ্জিনিয়ারিং পার্টনার হিসেবে নিজেকে প্রতিষ্ঠা করা।',
@@ -460,8 +460,8 @@ export const translations = {
     },
     supportHub: {
       badge: 'কাস্টমার সাপোর্ট ও নলেজ হাব',
-      title: 'এন্টারপ্রাইজ সাপোর্ট সেন্টার ও গিটহাব পেজ',
-      subtitle: 'সাধারণ প্রশ্নাবলির উত্তর খুঁজুন, সমস্যার টিকিট জমা দিন, টিউটোরিয়াল দেখুন এবং রুট ডিরেক্টরির app-debug.apk ফাইলটি ডাউনলোড করুন।'
+      title: 'এন্টারপ্রাইজ সাপোর্ট ও ডকুমেন্টেশন সেন্টার',
+      subtitle: 'সাধারণ প্রশ্নাবলির উত্তর খুঁজুন, সমস্যার টিকিট জমা দিন, টিউটোরিয়াল দেখুন এবং ওয়েবসাইটটি সরাসরি অ্যাপ হিসেবে ইনস্টল করুন।'
     },
     footer: {
       brandDesc: 'এমআরআইএস টেকনোলজিস কো লিমিটেড একটি বৈশ্বিক শীর্ষস্থানীয় টেক জায়ান্ট প্রতিষ্ঠান, যা আধুনিক ক্লাউড আর্কিটেকচার, কৃত্রিম বুদ্ধিমত্তা ও ডিজিটাল ইকোসিস্টেম নির্মাণে নিবেদিত।',
@@ -478,7 +478,7 @@ export const translations = {
       subscribeBtn: 'সাবস্ক্রাইব',
       subscribedMsg: 'সাবস্ক্রিপশনের জন্য ধন্যবাদ!',
       copyright: '© ২০২৬ এমআরআইএস টেকনোলজিস কো লিমিটেড। সর্বস্বত্ব সংরক্ষিত। গ্লোবাল টেক সিকিউরিটি স্ট্যান্ডার্ড অনুযায়ী নির্মিত।',
-      rootApkNotice: 'রুট ডিরেক্টরি অ্যান্ড্রয়েড প্যাকেজ (app-debug.apk) সম্পূর্ণ প্রস্তুত ও সিঙ্ক রয়েছে।'
+      rootApkNotice: 'আন্তর্জাতিক মানের প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) সক্রিয় রয়েছে।'
     }
   }
 };

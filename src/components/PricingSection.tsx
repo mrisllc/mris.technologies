@@ -1,5 +1,5 @@
 import React from 'react';
-import { Tag, Check, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../translations';
 import { pricingPlans } from '../data';
@@ -17,15 +17,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   const t = translations[currentLang];
 
   return (
-    <section id="pricing-section" className="py-20 bg-slate-950 text-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
-            <Tag className="w-3.5 h-3.5" />
-            <span>{t.pricing.badge}</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-100">
+    <section id="pricing-section" className="py-20 bg-[#0D1017] text-slate-100 border-b border-white/[0.08]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl space-y-3 mb-12 text-left">
+          <p className="text-xs font-medium text-blue-400">{t.pricing.badge}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             {t.pricing.title}
           </h2>
           <p className="text-slate-400 text-base leading-relaxed">
@@ -33,8 +29,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16 items-stretch">
           {pricingPlans.map((plan) => {
             const name = currentLang === 'en' ? plan.nameEn : plan.nameBn;
             const tagline = currentLang === 'en' ? plan.taglineEn : plan.taglineBn;
@@ -47,40 +42,37 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <div
                 key={plan.id}
                 id={`pricing-card-${plan.id}`}
-                className={`rounded-3xl p-8 flex flex-col justify-between text-left transition-all relative ${
+                className={`rounded-xl p-7 flex flex-col justify-between text-left bg-[#11151E] ${
                   plan.popular
-                    ? 'bg-gradient-to-b from-blue-950/70 via-slate-900 to-slate-900 border-2 border-blue-500 shadow-2xl shadow-blue-950/50 -translate-y-2'
-                    : 'bg-slate-900/70 border border-slate-800 hover:border-slate-700'
+                    ? 'border border-blue-500'
+                    : 'border border-white/[0.08]'
                 }`}
               >
-                {plan.popular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                    {currentLang === 'en' ? 'Most Popular for Enterprises' : 'এন্টারপ্রাইজদের জন্য সর্বাধিক জনপ্রিয়'}
-                  </div>
-                )}
-
                 <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold text-slate-100">{name}</h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-xl font-bold text-white">{name}</h3>
+                    {plan.popular && (
+                      <span className="text-xs font-medium text-blue-400 whitespace-nowrap">
+                        {currentLang === 'en' ? 'Recommended' : 'প্রস্তাবিত'}
+                      </span>
+                    )}
                   </div>
 
-                  <p className="text-xs text-slate-400 mt-2 min-h-[32px]">
+                  <p className="text-xs sm:text-sm text-slate-400 mt-2 min-h-[40px]">
                     {tagline}
                   </p>
 
-                  {/* Price */}
-                  <div className="mt-6 pb-6 border-b border-slate-800">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">
+                  <div className="mt-6 pb-6 border-b border-white/[0.08]">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-mono text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-tight">
                         {price}
                       </span>
-                      <span className="text-xs text-slate-400 font-medium">
+                      <span className="text-xs text-slate-400">
                         {period}
                       </span>
                     </div>
                   </div>
 
-                  {/* Features Checklist */}
                   <div className="mt-6 space-y-3">
                     {features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
@@ -91,15 +83,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Card Button */}
                 <div className="mt-8 pt-4">
                   <button
                     type="button"
                     onClick={onOpenConsultation}
-                    className={`w-full py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all active:scale-95 flex items-center justify-center gap-2 ${
+                    className={`w-full py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 ${
                       plan.popular
-                        ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30'
-                        : 'bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white'
+                        ? 'bg-blue-600 hover:bg-blue-500 text-white'
+                        : 'bg-[#090B10] hover:bg-white/[0.06] text-slate-200 border border-white/[0.08]'
                     }`}
                   >
                     <span>{btnText}</span>
@@ -111,7 +102,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           })}
         </div>
 
-        {/* Embedded Interactive Cost Calculator */}
         <CostEstimator currentLang={currentLang} onOpenConsultation={onOpenConsultation} />
       </div>
     </section>
