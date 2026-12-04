@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, Smartphone, Share, PlusSquare, MonitorDown, X } from 'lucide-react';
 import { Language } from '../types';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { assetUrl } from '../utils/assetUrl';
 
 interface PWAInstallProps {
   currentLang: Language;
@@ -168,7 +169,7 @@ const PWAInstallGuideModal: React.FC<PWAInstallGuideModalProps> = ({
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/pwa-192x192.png"
+              src={assetUrl('pwa-192x192.png')}
               alt="MRIS Technologies"
               className="w-10 h-10 rounded-lg border border-white/[0.1]"
             />

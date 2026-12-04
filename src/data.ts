@@ -8,6 +8,7 @@ import {
   PricingPlan, 
   Milestone 
 } from './types';
+import { assetUrl } from './utils/assetUrl';
 import { HelpArticle, FAQItem, Tutorial, ProblemTicket } from './types';
 
 export const servicesData: ServiceItem[] = [
@@ -280,7 +281,7 @@ export const portfolioData: PortfolioItem[] = [
       'আন্তর্জাতিক পিসিআই-ডিএসএস লেভেল ১ সিকিউরিটি স্বীকৃতি'
     ],
     tags: ['FinTech', 'Kafka', 'Go', 'Distributed Systems', 'PCI-DSS'],
-    image: '/images/case_fintech_core_1796384629926.jpg',
+    image: assetUrl('images/case_fintech_core_1796384629926.jpg'),
     year: '2025'
   },
   {
@@ -309,7 +310,7 @@ export const portfolioData: PortfolioItem[] = [
       '১০০% এইচআইপিএএ ও এসওসি২ কমপ্লায়েন্স উত্তীর্ণ'
     ],
     tags: ['Healthcare', 'AI/LLM', 'WebRTC', 'HIPAA', 'React'],
-    image: '/images/case_healthcare_ai_1796384631037.jpg',
+    image: assetUrl('images/case_healthcare_ai_1796384631037.jpg'),
     year: '2025'
   },
   {
@@ -338,7 +339,7 @@ export const portfolioData: PortfolioItem[] = [
       'মোবাইল কনভার্সন রেট ১.৮% থেকে বেড়ে ৩.৪% এ উন্নীত'
     ],
     tags: ['E-Commerce', 'Next.js', 'Elasticsearch', 'Stripe', 'Edge CDN'],
-    image: '/images/case_commerce_edge_1796384631447.jpg',
+    image: assetUrl('images/case_commerce_edge_1796384631447.jpg'),
     year: '2024'
   },
   {
@@ -367,7 +368,7 @@ export const portfolioData: PortfolioItem[] = [
       'ফরচুন ১০০ তালিকাভুক্ত ৪টি বৈশ্বিক কোম্পানি এটি ব্যবহার করছে'
     ],
     tags: ['Enterprise SaaS', 'Rust', 'Apache Spark', 'Data Security', 'AWS'],
-    image: '/images/case_saas_governance_1796384631410.jpg',
+    image: assetUrl('images/case_saas_governance_1796384631410.jpg'),
     year: '2024'
   }
 ];

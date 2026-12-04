@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { Language, NavTab } from '../types';
 import { translations } from '../translations';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HeroSectionProps {
   currentLang: Language;
@@ -83,7 +84,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative w-full min-h-[300px] lg:h-full rounded-xl overflow-hidden bg-[#11151E] border border-white/[0.08]">
               {!imgFailed ? (
                 <img
-                  src="/images/hero_enterprise_hq_1796384630140.jpg"
+                  src={assetUrl('images/hero_enterprise_hq_1796384630140.jpg')}
                   alt={
                     currentLang === 'en'
                       ? 'MRIS Technologies Co LIMITED global engineering headquarters'

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Language } from '../types';
 import { translations } from '../translations';
 import { milestonesData } from '../data';
+import { assetUrl } from '../utils/assetUrl';
 
 interface AboutSectionProps {
   currentLang: Language;
@@ -75,7 +76,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ currentLang }) => {
             <div className="relative w-full min-h-[280px] lg:h-full rounded-xl overflow-hidden bg-[#11151E] border border-white/[0.08]">
               {!imgFailed ? (
                 <img
-                  src="/images/about_global_campus_1796384631459.jpg"
+                  src={assetUrl('images/about_global_campus_1796384631459.jpg')}
                   alt={
                     currentLang === 'en'
                       ? 'MRIS Technologies international engineering campus atrium'
